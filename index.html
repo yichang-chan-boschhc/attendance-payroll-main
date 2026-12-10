@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出勤與薪資管理</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">公司管理工具</p>
+      <h1>出勤與薪資管理</h1>
+    </div>
+    <form id="settings-form" class="settings">
+      <label for="overtime-multiplier">加班倍率</label>
+      <input id="overtime-multiplier" name="overtime_multiplier" type="number"
+             min="0" max="10" step="0.01" required>
+      <button type="submit" class="button button-light">儲存設定</button>
+    </form>
+    <button id="logout-button" type="button" class="button button-light hidden">登出</button>
+  </header>
+
+  <main>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <nav class="tabs" aria-label="管理頁面">
+      <button type="button" class="tab active" data-panel="attendance-panel">出勤紀錄</button>
+      <button type="button" class="tab" data-panel="payroll-panel">薪資彙總</button>
+      <button type="button" class="tab" data-panel="employees-panel">員工管理</button>
+    </nav>
+
+    <section id="attendance-panel" class="panel active">
+      <div class="section-heading">
+        <div>
+          <h2>每日出勤</h2>
+          <p>每位員工每天一筆，可編輯或刪除。</p>
+        </div>
+        <label class="month-control">月份
+          <input id="attendance-month" type="month">
+        </label>
+      </div>
+      <form id="attendance-form" class="form-grid">
+        <input type="hidden" name="id">
+        <label>員工
+          <select name="employee_id" required></select>
+        </label>
+        <label>日期
+          <input name="work_date" type="date" required>
+        </label>
+        <label>正常工時
+          <input name="regular_hours" type="number" min="0" max="24" step="0.25" value="8" required>
+        </label>
+        <label>加班時數
+          <input name="overtime_hours" type="number" min="0" max="24" step="0.25" value="0" required>
+        </label>
+        <label>津貼
+          <input name="allowance" type="number" min="0" step="0.01" value="0" required>
+        </label>
+        <label>扣款
+          <input name="deduction" type="number" min="0" step="0.01" value="0" required>
+        </label>
+        <label class="wide">備註
+          <input name="notes" type="text" maxlength="500" placeholder="選填">
+        </label>
+        <div class="form-actions">
+          <button id="attendance-submit" class="button" type="submit">新增出勤</button>
+          <button id="attendance-cancel" class="button button-secondary hidden" type="button">取消編輯</button>
+        </div>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>日期</th><th>員工</th><th>正常工時</th><th>加班</th><th>津貼</th><th>扣款</th><th>備註</th><th>操作</th></tr>
+          </thead>
+          <tbody id="attendance-rows"></tbody>
+        </table>
+        <p id="attendance-empty" class="empty hidden">這個月份尚無出勤紀錄。</p>
+      </div>
+    </section>
+
+    <section id="payroll-panel" class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>每月薪資彙總</h2>
+          <p>薪資依員工時薪、工時、加班倍率、津貼及扣款計算。</p>
+        </div>
+        <label class="month-control">月份
+          <input id="payroll-month" type="month">
+        </label>
+      </div>
+      <div class="formula">
+        計算方式：正常工時 × 時薪 + 加班時數 × 時薪 × 加班倍率 + 津貼 − 扣款
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>員工編號</th><th>姓名</th><th>出勤天數</th><th>正常工時</th><th>加班時數</th><th>正常薪資</th><th>加班薪資</th><th>津貼</th><th>扣款</th><th>應付薪資</th></tr>
+          </thead>
+          <tbody id="payroll-rows"></tbody>
+        </table>
+        <p id="payroll-empty" class="empty hidden">尚未建立員工資料。</p>
+      </div>
+    </section>
+
+    <section id="employees-panel" class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>員工資料</h2>
+          <p>員工編號不可重複；停用員工的歷史資料仍會保留。</p>
+        </div>
+      </div>
+      <form id="employee-form" class="form-grid employee-form">
+        <input type="hidden" name="id">
+        <label>員工編號
+          <input name="employee_no" type="text" maxlength="40" required>
+        </label>
+        <label>姓名
+          <input name="name" type="text" maxlength="100" required>
+        </label>
+        <label>時薪
+          <input name="hourly_rate" type="number" min="0" step="0.01" required>
+        </label>
+        <div class="form-actions">
+          <button id="employee-submit" class="button" type="submit">新增員工</button>
+          <button id="employee-cancel" class="button button-secondary hidden" type="button">取消編輯</button>
+        </div>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>員工編號</th><th>姓名</th><th>時薪</th><th>狀態</th><th>操作</th></tr></thead>
+          <tbody id="employee-rows"></tbody>
+        </table>
+        <p id="employee-empty" class="empty hidden">請先新增員工。</p>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

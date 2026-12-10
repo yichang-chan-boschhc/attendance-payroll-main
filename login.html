@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登入｜出勤與薪資管理</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="login-card">
+    <p class="eyebrow">公司管理工具</p>
+    <h1>登入出勤與薪資管理</h1>
+    <form id="login-form">
+      <label for="password">管理密碼
+        <input id="password" name="password" type="password" autocomplete="current-password"
+               minlength="12" required autofocus>
+      </label>
+      <button class="button" type="submit">登入</button>
+      <p id="login-error" class="login-error" role="alert" aria-live="polite"></p>
+    </form>
+  </main>
+  <script src="/login.js" defer></script>
+</body>
+</html>
